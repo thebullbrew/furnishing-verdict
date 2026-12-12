@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Furnishing Verdict — Furnish It, Go Mid-Term, or Stay Bare?</title>
+<meta name="description" content="Furnished vs bare vs mid-term rental judge for landlords. Premium, vacancy, furniture cost and turnover priced honestly.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0A0E18">
+<link rel="icon" href="icons/icon-32.png">
+<style>
+:root{--bg:#0A0E18;--surface:#111828;--text:#EDEFF2;--accent:#C8A951;--accent2:#4A5A7A;--muted:#9aa3b2;--line:#26304a;--good:#7fb069;--bad:#d66a5a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.5}
+header{padding:28px 18px 14px;text-align:center;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at top,#16203a 0,var(--bg) 65%)}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:var(--accent);font-size:.72rem}
+h1{font-size:2.1rem;margin:.3em 0 .15em;color:var(--text)}h2{color:var(--accent);font-size:1.15rem;letter-spacing:.06em}
+.sub{color:var(--muted);max-width:680px;margin:0 auto;font-style:italic}
+main{max-width:980px;margin:0 auto;padding:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--accent);padding:18px;margin:14px 0;border-radius:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px}
+input,select{width:100%;padding:10px;background:#0d1322;color:var(--text);border:1px solid var(--line);border-radius:3px;font-size:1rem;font-family:inherit}
+button{background:var(--accent);color:#0A0E18;border:0;padding:11px 18px;font-weight:bold;cursor:pointer;border-radius:3px;font-family:inherit}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.seal{display:inline-block;border:3px double var(--accent);color:var(--accent);padding:10px 18px;font-size:1.3rem;letter-spacing:.12em;text-transform:uppercase;border-radius:50%;transform:rotate(-3deg);margin:8px 0}
+.big{font-size:2rem;color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{border-bottom:1px solid var(--line);padding:7px;text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--accent)}
+.bar{display:flex;height:22px;overflow:hidden;border:1px solid var(--line);margin:8px 0}.bar div{height:100%}
+.small{font-size:.85rem;color:var(--muted)} .row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dotted var(--line)}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+</style></head><body>
+<header><div class="eyebrow">✦ The Daily Verdict Series ✦</div><h1>The Furnishing Verdict</h1>
+<p class="sub">Furniture is not decor. It is capital. Price the premium, the vacancy it buys back, and the turnover it creates — then decide: furnish it, go mid-term, or stay bare.</p></header>
+<main>
+<section class="card"><h2>✦ Presets</h2><div class="presets">
+<button class="ghost" onclick="preset('student')">Student House</button>
+<button class="ghost" onclick="preset('nurse')">Travel-Nurse Mid-Term</button>
+<button class="ghost" onclick="preset('exec')">Executive Condo</button>
+<button class="ghost" onclick="preset('studio')">Small Studio</button></div></section>
+
+<section class="card"><h2>✦ The Unit &amp; The Premiums</h2><div class="grid">
+<div><label>Bare (unfurnished) rent — $/mo</label><input id="rent" type="number" value="1800"></div>
+<div><label>Hold / compare period — years</label><input id="years" type="number" value="5" step="0.5"></div>
+<div><label>Furnished long-term premium — $/mo over bare</label><input id="premLT" type="number" value="250"></div>
+<div><label>Mid-term (30+ day) premium — $/mo over bare</label><input id="premMT" type="number" value="650"></div>
+<div><label>Vacant days / year — bare</label><input id="vacBare" type="number" value="21"></div>
+<div><label>Vacant days / year — furnished long-term</label><input id="vacLT" type="number" value="14"></div>
+<div><label>Vacant days / year — mid-term (gaps between stays)</label><input id="vacMT" type="number" value="35"></div>
+</div></section>
+
+<section class="card"><h2>✦ The Furniture Bill</h2><div class="grid">
+<div><label>Furniture &amp; housewares upfront — $</label><input id="upfront" type="number" value="8500"></div>
+<div><label>Furniture useful life — years</label><input id="life" type="number" value="5"></div>
+<div><label>Resale / salvage value at end — % of upfront</label><input id="salvage" type="number" value="15"></div>
+<div><label>Annual refresh &amp; breakage — $/yr (furnished LT)</label><input id="refresh" type="number" value="500"></div>
+<div><label>Extra cleaning / turnover — $/yr furnished LT</label><input id="turnLT" type="number" value="600"></div>
+<div><label>Extra cleaning / turnover — $/yr mid-term</label><input id="turnMT" type="number" value="1800"></div>
+<div><label>Extra insurance — $/yr (either furnished path)</label><input id="ins" type="number" value="240"></div>
+<div><label>Setup cost (delivery, staging, photos) — $ one-time</label><input id="setup" type="number" value="400"></div>
+</div>
+<p><button onclick="calc()">Run the Verdict</button> <button class="ghost" onclick="saveCase()">Save case</button> <button class="ghost" onclick="copySummary()">Copy summary</button></p>
+</section>
+
+<section class="card" id="out"><h2>✦ The Verdict</h2><div id="verdict"><p class="small">Press Run the Verdict.</p></div><div id="detail"></div></section>
+
+<section class="card"><h2>✦ Saved Cases</h2><div id="saved" class="small">None yet.</div></section>
+
+<section class="card"><h2>✦ The Method</h2>
+<p>Every path collects rent for the same years, minus its own vacancy. Furnished paths also pay the furniture bill once, refresh and breakage every year, extra cleaning and turnover, extra insurance, and setup — then get credited salvage value at the end. No path gets to hide its costs in “exposure.”</p>
+<p>The break-even premium is the monthly long-term premium that makes furnishing exactly pay for itself over your hold. If your market will not pay it, the furniture is a hobby, not an investment. Mid-term looks rich on premium and bleeds on gaps and turnovers — this tool prices both, in the open.</p>
+<p class="small">Educational tool, not financial advice. Premiums and vacancy vary sharply by market — use your own leasing history where you have it.</p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const v=id=>parseFloat($(id).value)||0;
+const fmt=n=> (n<0?'-$':'$')+Math.abs(Math.round(n)).toLocaleString();
+function paths(premLT,premMT){
+ const rent=v('rent'),yrs=v('years'),up=v('upfront'),life=Math.max(v('life'),0.5);
+ const salvage=up*(v('salvage')/100);
+ const netFurnCost = up + v('setup') - salvage + (v('refresh')+v('ins'))*yrs;
+ function collect(monthly,vacDays){ return monthly*12*yrs - (monthly/30)*vacDays*yrs; }
+ const bare = collect(rent, v('vacBare'));
+ const lt = collect(rent+premLT, v('vacLT')) - netFurnCost - v('turnLT')*yrs;
+ const mt = collect(rent+premMT, v('vacMT')) - netFurnCost - v('turnMT')*yrs;
+ return {bare,lt,mt,netFurnCost,salvage};
+}
+function calc(){
+ const p=paths(v('premLT'),v('premMT'));
+ const advLT=p.lt-p.bare, advMT=p.mt-p.bare;
+ const best=Math.max(advLT,advMT);
+ let seal,note;
+ if(best < -500){seal='STAY BARE';note='Neither furnished path pays for its own furniture over this hold. Keep the unit bare and keep your capital.';}
+ else if(Math.abs(best)<=500 || Math.abs(advLT-advMT)<750 && best<=500){seal='CLOSE CALL';note='The edge is thinner than one bad turnover. Decide on tenant quality and your patience, not the spreadsheet.';}
+ else if(advMT>advLT){seal='GO MID-TERM';note='The mid-term premium survives its gaps and turnovers. That is the rare case where the higher rent is real money.';}
+ else {seal='FURNISH IT';note='The long-term furnished premium pays for the furniture and then some. Furnish it once, furnish it durably.';}
+ // break-even LT premium via binary search
+ let lo=-500,hi=3000; for(let i=0;i<50;i++){const mid=(lo+hi)/2; (paths(mid,v('premMT')).lt-p.bare>0)?hi=mid:lo=mid;}
+ const bePrem=Math.ceil(hi);
+ // payback months on LT premium net of annual extras
+ const monthlyNet = v('premLT') - (v('refresh')+v('ins')+v('turnLT'))/12 + ((v('vacBare')-v('vacLT'))*(v('rent')/30))/12;
+ const payback = monthlyNet>0 ? Math.ceil((v('upfront')+v('setup'))/monthlyNet) : Infinity;
+ $('verdict').innerHTML = `<div class="seal">${seal}</div><p>${note}</p>
+ <div class="row"><span>Furnished LT advantage vs bare</span><b class="${advLT>=0?'pos':'neg'}">${fmt(advLT)}</b></div>
+ <div class="row"><span>Mid-term advantage vs bare</span><b class="${advMT>=0?'pos':'neg'}">${fmt(advMT)}</b></div>
+ <div class="row"><span>Break-even LT premium</span><b class="big" style="font-size:1.3rem">${fmt(bePrem)}/mo</b></div>
+ <div class="row"><span>Furniture payback (LT, net)</span><b>${payback===Infinity?'Never at this premium':payback+' months'}</b></div>`;
+ // anatomy bar: shares of LT gross advantage components
+ const premGross=v('premLT')*12*v('years');
+ $('detail').innerHTML = `<h2>✦ Money Anatomy — Furnished Long-Term</h2>
+ <div class="row"><span>Rent collected — bare path</span><b>${fmt(p.bare)}</b></div>
+ <div class="row"><span>Rent collected — furnished LT (net of its costs)</span><b>${fmt(p.lt)}</b></div>
+ <div class="row"><span>Rent collected — mid-term (net of its costs)</span><b>${fmt(p.mt)}</b></div>
+ <div class="row"><span>Net furniture cost over hold (upfront + setup + refresh + insurance − salvage ${fmt(p.salvage)})</span><b>${fmt(p.netFurnCost)}</b></div>
+ <div class="bar"><div style="background:var(--accent);width:${Math.max(5,Math.min(90,premGross/(premGross+p.netFurnCost)*100))}%"></div><div style="background:var(--accent2);flex:1"></div></div>
+ <p class="small">Gold: gross LT premium over the hold. Slate: net furniture cost it must outrun.</p>
+ <h2>✦ Sensitivity — LT premium sweep</h2><table><tr><th>LT premium /mo</th><th>LT advantage</th><th>Verdict lean</th></tr>
+ ${[0,100,200,300,400,500,650].map(pr=>{const a=paths(pr,v('premMT')).lt-p.bare;return `<tr><td>${fmt(pr)}</td><td class="${a>=0?'pos':'neg'}">${fmt(a)}</td><td>${a>500?'Furnish':a<-500?'Stay bare':'Close'}</td></tr>`}).join('')}
+ </table>`;
+ window._summary=`The Furnishing Verdict: ${seal}. LT advantage ${fmt(advLT)}, mid-term advantage ${fmt(advMT)} over ${v('years')} years on ${fmt(v('rent'))}/mo bare rent. Break-even LT premium ${fmt(bePrem)}/mo.`;
+}
+const PRESETS={
+ student:{rent:2800,premLT:400,premMT:500,upfront:9000,vacBare:30,vacLT:18,vacMT:45,turnLT:800,turnMT:1600},
+ nurse:{rent:1900,premLT:300,premMT:900,upfront:9500,vacBare:21,vacLT:14,vacMT:35,turnLT:600,turnMT:2200},
+ exec:{rent:3200,premLT:550,premMT:1100,upfront:18000,vacBare:24,vacLT:15,vacMT:30,turnLT:900,turnMT:2400},
+ studio:{rent:1100,premLT:175,premMT:450,upfront:4200,vacBare:18,vacLT:12,vacMT:32,turnLT:400,turnMT:1200}};
+function preset(k){const p=PRESETS[k];for(const key in p){if($(key))$(key).value=p[key];}calc();}
+function saveCase(){calc();const s=JSON.parse(localStorage.getItem('furnishingCases')||'[]');s.push({t:new Date().toLocaleString(),s:window._summary});localStorage.setItem('furnishingCases',JSON.stringify(s));renderSaved();}
+function renderSaved(){const s=JSON.parse(localStorage.getItem('furnishingCases')||'[]');$('saved').innerHTML=s.length?s.map(x=>`<div class="row"><span>${x.t}</span><span>${x.s}</span></div>`).join(''):'None yet.';}
+function copySummary(){calc();navigator.clipboard&&navigator.clipboard.writeText(window._summary);alert('Summary copied.');}
+renderSaved();calc();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+</script></body></html>
